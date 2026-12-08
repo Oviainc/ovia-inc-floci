@@ -22,24 +22,24 @@ The project site already recorded on this fork is https://floci.io (verified liv
 
 ## Story
 
-Floci opened as a public project on February 18, 2026, under the floci-io organisation. The name comes from Cirrocumulus floccus, the cloud formation that looks like popcorn, and the upstream description states the position in one line: light, fluffy, and always free — the AWS local emulator alternative. The timing matters in the upstream account preserved below: LocalStack Community Edition sunset in March 2026, with auth tokens required and security updates frozen, and Floci presents as the no-strings-attached alternative, keeping the same port, credentials, and SDK and CLI calls so a migration is an image swap, with LocalStack environment variables translated automatically and init scripts carried over.
+Floci opened as a public project on February 18, 2026, under the floci-io organisation. The name comes from Cirrocumulus floccus, the cloud formation that looks like popcorn, and the upstream description states the position in one line: light, fluffy, and always free, the AWS local emulator alternative. The timing matters in the upstream account preserved below: LocalStack Community Edition sunset in March 2026, with auth tokens required and security updates frozen, and Floci presents as the no-strings-attached alternative, keeping the same port, credentials, and SDK and CLI calls so a migration is an image swap, with LocalStack environment variables translated automatically and init scripts carried over.
 
 We forked the project on May 12, 2026, at the May 12, 2026 snapshot (tip commit c87abb0, a digest-encoding refactor), into the infrastructure and other group of the Oviainc collection. In role, this fork is the local-cloud seat of that group: where the agent shelves hold harnesses and the data shelves hold access layers, this fork holds the local stand-in for the cloud services those systems call, so development and evaluation can run on own hardware, at no cloud cost, before any live deployment decision. The collection also holds a second emulator seat, `aws-emulator-ovia-inc`, so evaluation here is comparative from the start.
 
 What we evaluate here is the emulator as a working test surface, with its limits kept visible:
 
-- **Coverage against fidelity** — broad coverage only counts where behaviour matches the real service; the split between in-process services and real Docker engines, and the compatibility test record, are the evidence to check service by service.
-- **LocalStack migration shape** — the same port 4566, unchanged credentials and calls, automatic environment-variable translation, and init-script carry-over decide whether existing local setups move without a rewrite.
-- **Footprint and cost** — startup time, idle memory, and image size decide whether an emulator can stay running beside agent and data work on one machine; the free, no-account, no-feature-gate shape under MIT matches the standing preference for local, low-cost operation wherever the work allows.
-- **State and isolation** — the storage modes (memory, persistent, hybrid, and write-ahead log) and multi-account isolation decide whether test state can be reset cleanly, held between runs, or separated by account without cross-talk.
-- **Test integration** — Testcontainers modules and SDK compatibility suites decide whether the emulator drops into existing test runs, or adds a parallel setup to maintain.
+- **Coverage against fidelity**, broad coverage only counts where behaviour matches the real service; the split between in-process services and real Docker engines, and the compatibility test record, are the evidence to check service by service.
+- **LocalStack migration shape**, the same port 4566, unchanged credentials and calls, automatic environment-variable translation, and init-script carry-over decide whether existing local setups move without a rewrite.
+- **Footprint and cost**, startup time, idle memory, and image size decide whether an emulator can stay running beside agent and data work on one machine; the free, no-account, no-feature-gate shape under MIT matches the standing preference for local, low-cost operation wherever the work allows.
+- **State and isolation**, the storage modes (memory, persistent, hybrid, and write-ahead log) and multi-account isolation decide whether test state can be reset cleanly, held between runs, or separated by account without cross-talk.
+- **Test integration**, Testcontainers modules and SDK compatibility suites decide whether the emulator drops into existing test runs, or adds a parallel setup to maintain.
 
 Where the project fits our work:
 
-- **AI agents** — agent harnesses and tools call queues, storage, functions, and identity services while working; a local AWS stand-in gives those calls a sandbox with no live account, no cloud spend, and state that can be inspected and reset between runs.
-- **Context engineering** — a lighter fit: emulator configuration, storage modes, and seeded local state are part of the working context a test run loads, and a deterministic local surface keeps that context reproducible across runs.
-- **Business intelligence and data** — the data services are the direct fit: S3, DynamoDB, RDS, Athena with its DuckDB sidecar, Glue, and OpenSearch allow a data pipeline to be built and checked locally before any live account is touched.
-- **Virtual production** — a lighter fit again: media and asset workflows ride on storage, queues, and compute services of exactly this kind, and a local emulator allows a pipeline shape to be proven before production infrastructure is committed.
+- **AI agents**, agent harnesses and tools call queues, storage, functions, and identity services while working; a local AWS stand-in gives those calls a sandbox with no live account, no cloud spend, and state that can be inspected and reset between runs.
+- **Context engineering**, a lighter fit: emulator configuration, storage modes, and seeded local state are part of the working context a test run loads, and a deterministic local surface keeps that context reproducible across runs.
+- **Business intelligence and data**, the data services are the direct fit: S3, DynamoDB, RDS, Athena with its DuckDB sidecar, Glue, and OpenSearch allow a data pipeline to be built and checked locally before any live account is touched.
+- **Virtual production**, a lighter fit again: media and asset workflows ride on storage, queues, and compute services of exactly this kind, and a local emulator allows a pipeline shape to be proven before production infrastructure is committed.
 
 ## Modifications by Ovia Inc
 
@@ -51,15 +51,15 @@ Behind upstream, by design of this pass. This fork carries the May 12, 2026 snap
 
 ## Related repositories
 
-- [ai-services](https://github.com/Oviainc/ai-services) — our flagship site: AI agents, machine learning in production, and AI products for business
-- [aws-emulator-ovia-inc](https://github.com/Oviainc/aws-emulator-ovia-inc) — the second local AWS emulator seat in the collection, held for comparative evaluation beside this fork
-- [mcp-toolbox-ovia-inc](https://github.com/Oviainc/mcp-toolbox-ovia-inc) — the data-access layer of the agent collection: database tools for agents, evaluated against local and live data services
-- [agents-cli-ovia-inc-studio-labs](https://github.com/Oviainc/agents-cli-ovia-inc-studio-labs) — the agent lifecycle tooling shelf: build, evaluate, and deploy agents, where local cloud emulation supports the evaluate step
-- [token_reducer](https://github.com/Oviainc/token_reducer) — our own small context-engineering utility for reducing large text files, part of the same local, low-cost tooling preference
+- [ai-services](https://github.com/Oviainc/ai-services), our flagship site: AI agents, machine learning in production, and AI products for business
+- [aws-emulator-ovia-inc](https://github.com/Oviainc/aws-emulator-ovia-inc), the second local AWS emulator seat in the collection, held for comparative evaluation beside this fork
+- [mcp-toolbox-ovia-inc](https://github.com/Oviainc/mcp-toolbox-ovia-inc), the data-access layer of the agent collection: database tools for agents, evaluated against local and live data services
+- [agents-cli-ovia-inc-studio-labs](https://github.com/Oviainc/agents-cli-ovia-inc-studio-labs), the agent lifecycle tooling shelf: build, evaluate, and deploy agents, where local cloud emulation supports the evaluate step
+- [token_reducer](https://github.com/Oviainc/token_reducer), our own small context-engineering utility for reducing large text files, part of the same local, low-cost tooling preference
 
 ## Working with us
 
-Start from our site: https://oviainc.github.io/ai-services/ — the contact form there is the fastest way to reach us.
+Start from our site: https://oviainc.github.io/ai-services/, the contact form there is the fastest way to reach us.
 
 ## Licence
 
@@ -67,7 +67,7 @@ MIT, as recorded in the LICENSE file in this fork and upstream. Upstream credit 
 
 ---
 
-Ovia Inc — Artificial Intelligence & Context Engineering. Based in Canada, working wherever the work is.
+Ovia Inc, Artificial Intelligence & Context Engineering. Based in Canada, working wherever the work is.
 
 ---
 
@@ -96,7 +96,7 @@ Ovia Inc — Artificial Intelligence & Context Engineering. Based in Canada, wor
 </p>
 
 <p align="center">
-  Join the community on <a href="https://join.slack.com/t/floci/shared_invite/zt-3tjn02s3q-A00kEjJ1cZxsg_imTfy6Cw">Slack</a> to ask questions, share feedback, and discuss Floci with other contributors and users. You can also open any topic in <a href="https://github.com/orgs/floci-io/discussions">GitHub Discussions</a> — feature ideas, compatibility questions, design tradeoffs, wild proposals, or half-baked thoughts are all welcome. No idea is too small, too early, or too popcorn-fueled to start a good discussion.
+  Join the community on <a href="https://join.slack.com/t/floci/shared_invite/zt-3tjn02s3q-A00kEjJ1cZxsg_imTfy6Cw">Slack</a> to ask questions, share feedback, and discuss Floci with other contributors and users. You can also open any topic in <a href="https://github.com/orgs/floci-io/discussions">GitHub Discussions</a>, feature ideas, compatibility questions, design tradeoffs, wild proposals, or half-baked thoughts are all welcome. No idea is too small, too early, or too popcorn-fueled to start a good discussion.
 </p>
 
 ---
@@ -113,7 +113,7 @@ Ovia Inc — Artificial Intelligence & Context Engineering. Based in Canada, wor
 
 ---
 
-> LocalStack's community edition [sunset in March 2026](https://blog.localstack.cloud/the-road-ahead-for-localstack/) — requiring auth tokens, and freezing security updates. Floci is the no-strings-attached alternative.
+> LocalStack's community edition [sunset in March 2026](https://blog.localstack.cloud/the-road-ahead-for-localstack/), requiring auth tokens, and freezing security updates. Floci is the no-strings-attached alternative.
 
 ## Why Floci?
 
@@ -153,7 +153,7 @@ Ovia Inc — Artificial Intelligence & Context Engineering. Based in Canada, wor
 
 ## Migrating from LocalStack
 
-Floci is a drop-in replacement for LocalStack Community. The port (`4566`), credentials, and all AWS SDK and CLI calls work unchanged — swap the image and you're done.
+Floci is a drop-in replacement for LocalStack Community. The port (`4566`), credentials, and all AWS SDK and CLI calls work unchanged, swap the image and you're done.
 
 ```yaml
 # Before
